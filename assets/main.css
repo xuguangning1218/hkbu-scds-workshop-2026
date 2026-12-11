@@ -1,0 +1,365 @@
+:root {
+  color-scheme: light;
+  --blue: #00477b;
+  --deep-blue: #122c45;
+  --ink: #182d3f;
+  --muted: #45596a;
+  --line: #dce5ed;
+  --pale: #edf4f9;
+  --paper: #fff;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+
+a:hover { color: #086294; }
+
+:focus-visible {
+  outline: 3px solid #0872a9;
+  outline-offset: 4px;
+}
+
+h1, h2, p { margin: 0; }
+
+h1, h2 {
+  font-family: var(--serif);
+  line-height: 1.12;
+  font-weight: 500;
+}
+
+h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+
+p + p { margin-top: 0.8rem; }
+
+.wrap {
+  width: min(calc(100% - 3rem), 1120px);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  color: var(--deep-blue);
+  background: white;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus { transform: none; }
+
+.site-header {
+  min-height: 92px;
+  padding-block: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 100%;
+}
+
+.brand a { display: block; min-width: 0; }
+.brand img { display: block; max-width: 100%; height: auto; }
+.university-logo { width: clamp(150px, 25vw, 240px); }
+.faculty-logo { width: clamp(145px, 24vw, 225px); }
+.department-logo { width: clamp(90px, 16vw, 140px); }
+
+nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+nav a {
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.hero {
+  background: var(--deep-blue);
+  color: white;
+  padding: clamp(1.6rem, 4vw, 3.25rem);
+}
+
+.hero-date {
+  color: #c4e0f2;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.hero h1 {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero-venue,
+.hero-summary { color: #e6eff6; }
+
+.hero-attendance {
+  color: #c4e0f2;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 1.35rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.hero .button:focus-visible { outline-color: white; }
+
+.button-primary {
+  color: var(--deep-blue);
+  background: #f2f7fa;
+}
+
+.button-primary:hover {
+  color: var(--deep-blue);
+  background: #d8ebf6;
+}
+
+.button-secondary {
+  color: white;
+  border-color: #8ca7bc;
+}
+
+.button-secondary:hover {
+  color: white;
+  background: #20425f;
+}
+
+.home-organizers {
+  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.directions-details {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: clamp(1.25rem, 5vw, 3.85rem);
+  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.home-organizers,
+.directions-details section {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.home-organizers h2,
+.directions-details h2 { margin-bottom: 0.75rem; }
+
+.directions-details h3 { margin: 1.6rem 0 0.5rem; }
+
+.venue-map { margin: 0; }
+
+.venue-map-image {
+  position: relative;
+  max-width: 100%;
+  border: 1px solid var(--line);
+}
+
+.venue-map-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.venue-map-callout {
+  --marker-color: #9f2340;
+  position: absolute;
+  top: 47%;
+  left: 47.6%;
+  display: flex;
+  align-items: center;
+  max-width: calc(52.4% - 0.4rem);
+  transform: translateY(-50%);
+}
+
+.venue-map-callout::before {
+  content: "";
+  flex: 0 0 clamp(1rem, 3.5vw, 2rem);
+  height: 0.9rem;
+  background: var(--marker-color);
+  clip-path: polygon(0 50%, 36% 0, 36% 35%, 100% 35%, 100% 65%, 36% 65%, 36% 100%);
+}
+
+.venue-map-callout > div {
+  padding: 0.25rem clamp(0.35rem, 1.1vw, 0.65rem);
+  border: 2px solid var(--marker-color);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(0.76rem, 1.2vw, 0.93rem);
+  line-height: 1.25;
+}
+
+.venue-map-callout strong,
+.venue-map-callout span { display: block; }
+
+.venue-map figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.page-heading {
+  container-type: inline-size;
+  padding: clamp(1.4rem, 4vw, 2.6rem) clamp(0.85rem, 4vw, 2.6rem);
+  background: var(--pale);
+  border-top: 3px solid var(--blue);
+}
+
+.page-heading h1 {
+  margin-bottom: 0.65rem;
+  font-size: min(4.25cqi, 3.25rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.page-heading p { color: var(--muted); }
+
+.page-heading .page-label {
+  margin-bottom: 0.45rem;
+  color: var(--blue);
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.program-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.55rem 0 0;
+}
+
+.program-row {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, 0.25fr) 1fr;
+  gap: 0.3rem 1.4rem;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.time-range {
+  color: var(--blue);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.talk-title { font-size: 1.38rem; }
+
+.talk-speaker {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.intermission {
+  background: var(--pale);
+  border-bottom: 0;
+}
+
+.break-label {
+  margin-top: 0;
+  font-weight: 650;
+}
+
+address {
+  margin-bottom: 0.85rem;
+  font-style: normal;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-top: clamp(2.4rem, 6vw, 4.25rem);
+  padding-block: 1rem 1.4rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.site-footer address {
+  margin: 0 0 0 auto;
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 2rem); }
+  .site-header { gap: 0.55rem; }
+  .directions-details { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 510px) {
+  .brand {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 0.55rem 0.75rem;
+  }
+
+  .brand a:first-child {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: min(205px, 100%);
+  }
+
+  .brand .university-logo { width: 100%; }
+  .brand .faculty-logo { width: min(175px, 100%); }
+  .brand .department-logo { width: min(110px, 100%); }
+
+  .program-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0.7rem;
+  }
+
+  .program-row.intermission {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.8rem;
+  }
+
+  .time-range { font-size: 0.9rem; }
+}
